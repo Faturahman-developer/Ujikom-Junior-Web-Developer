@@ -17,7 +17,7 @@ export async function GET(request: NextRequest) {
       const orders = await prisma.order.findMany({
         include: {
           user: { select: { id: true, name: true, email: true } },
-          items: { include: { book: true } },
+          orderItems: { include: { book: true } },
         },
         orderBy: { createdAt: "desc" },
       });
@@ -28,7 +28,7 @@ export async function GET(request: NextRequest) {
     const orders = await prisma.order.findMany({
       where: { userId: session.user.id },
       include: {
-        items: { include: { book: true } },
+        orderItems: { include: { book: true } },
       },
       orderBy: { createdAt: "desc" },
     });
@@ -80,9 +80,10 @@ export async function POST(request: NextRequest) {
       const newOrder = await tx.order.create({
         data: {
           userId: session.user.id,
+          customerName: session.user.name || "Customer",
           totalPrice,
           notes: body.notes || null,
-          items: {
+          orderItems: {
             create: cartItems.map((item) => ({
               bookId: item.bookId,
               qty: item.qty,
@@ -91,7 +92,7 @@ export async function POST(request: NextRequest) {
           },
         },
         include: {
-          items: { include: { book: true } },
+          orderItems: { include: { book: true } },
         },
       });
 
@@ -113,6 +114,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json(order, { status: 201 });
   } catch (error) {
+    console.error("ERROR CHECKOUT UTAMA:", error);
     return handleApiError(error);
   }
 }

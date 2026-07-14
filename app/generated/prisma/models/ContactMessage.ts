@@ -14,9 +14,7 @@ import type * as Prisma from "../internal/prismaNamespace"
 
 /**
  * Model ContactMessage
- * *
- *  * ContactMessage — pesan dari user ke admin.
- *  * Fitur "Contact to Admin" untuk user.
+ * 
  */
 export type ContactMessageModel = runtime.Types.Result.DefaultSelection<Prisma.$ContactMessagePayload>
 
@@ -266,16 +264,6 @@ export type ContactMessageUncheckedUpdateManyInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type ContactMessageListRelationFilter = {
-  every?: Prisma.ContactMessageWhereInput
-  some?: Prisma.ContactMessageWhereInput
-  none?: Prisma.ContactMessageWhereInput
-}
-
-export type ContactMessageOrderByRelationAggregateInput = {
-  _count?: Prisma.SortOrder
-}
-
 export type ContactMessageCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
@@ -295,6 +283,16 @@ export type ContactMessageMinOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   message?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+}
+
+export type ContactMessageListRelationFilter = {
+  every?: Prisma.ContactMessageWhereInput
+  some?: Prisma.ContactMessageWhereInput
+  none?: Prisma.ContactMessageWhereInput
+}
+
+export type ContactMessageOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type ContactMessageCreateNestedManyWithoutUserInput = {

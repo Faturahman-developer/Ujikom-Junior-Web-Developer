@@ -22,13 +22,13 @@ export async function PATCH(
       data: { status: body.status },
       include: {
         user: { select: { id: true, name: true, email: true } },
-        items: { include: { book: true } },
+        orderItems: { include: { book: true } },
       },
     });
 
     // Jika dibatalkan, kembalikan stok
     if (body.status === "CANCELLED") {
-      for (const item of order.items) {
+      for (const item of order.orderItems) {
         await prisma.book.update({
           where: { id: item.bookId },
           data: { stock: { increment: item.qty } },

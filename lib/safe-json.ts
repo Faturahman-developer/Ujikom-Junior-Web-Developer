@@ -21,6 +21,7 @@ export function safeJsonFetch(
 ): Promise<Response> {
   return fetch(url, {
     method,
+    credentials: "include",
     headers:
       body !== undefined ? { "Content-Type": "application/json" } : undefined,
     body:

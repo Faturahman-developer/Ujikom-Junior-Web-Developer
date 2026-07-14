@@ -14,9 +14,7 @@ import type * as Prisma from "../internal/prismaNamespace"
 
 /**
  * Model CartItem
- * *
- *  * CartItem — item dalam keranjang belanja user.
- *  * Satu user bisa punya banyak item di keranjang.
+ * 
  */
 export type CartItemModel = runtime.Types.Result.DefaultSelection<Prisma.$CartItemPayload>
 
@@ -261,7 +259,7 @@ export type CartItemScalarWhereWithAggregatesInput = {
 export type CartItemCreateInput = {
   id?: string
   qty?: number
-  user: Prisma.UserCreateNestedOneWithoutCartItemsInput
+  user: Prisma.UserCreateNestedOneWithoutCartItemInput
   book: Prisma.BookCreateNestedOneWithoutCartItemsInput
 }
 
@@ -275,7 +273,7 @@ export type CartItemUncheckedCreateInput = {
 export type CartItemUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   qty?: Prisma.IntFieldUpdateOperationsInput | number
-  user?: Prisma.UserUpdateOneRequiredWithoutCartItemsNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutCartItemNestedInput
   book?: Prisma.BookUpdateOneRequiredWithoutCartItemsNestedInput
 }
 
@@ -349,48 +347,6 @@ export type CartItemSumOrderByAggregateInput = {
   qty?: Prisma.SortOrder
 }
 
-export type CartItemCreateNestedManyWithoutUserInput = {
-  create?: Prisma.XOR<Prisma.CartItemCreateWithoutUserInput, Prisma.CartItemUncheckedCreateWithoutUserInput> | Prisma.CartItemCreateWithoutUserInput[] | Prisma.CartItemUncheckedCreateWithoutUserInput[]
-  connectOrCreate?: Prisma.CartItemCreateOrConnectWithoutUserInput | Prisma.CartItemCreateOrConnectWithoutUserInput[]
-  createMany?: Prisma.CartItemCreateManyUserInputEnvelope
-  connect?: Prisma.CartItemWhereUniqueInput | Prisma.CartItemWhereUniqueInput[]
-}
-
-export type CartItemUncheckedCreateNestedManyWithoutUserInput = {
-  create?: Prisma.XOR<Prisma.CartItemCreateWithoutUserInput, Prisma.CartItemUncheckedCreateWithoutUserInput> | Prisma.CartItemCreateWithoutUserInput[] | Prisma.CartItemUncheckedCreateWithoutUserInput[]
-  connectOrCreate?: Prisma.CartItemCreateOrConnectWithoutUserInput | Prisma.CartItemCreateOrConnectWithoutUserInput[]
-  createMany?: Prisma.CartItemCreateManyUserInputEnvelope
-  connect?: Prisma.CartItemWhereUniqueInput | Prisma.CartItemWhereUniqueInput[]
-}
-
-export type CartItemUpdateManyWithoutUserNestedInput = {
-  create?: Prisma.XOR<Prisma.CartItemCreateWithoutUserInput, Prisma.CartItemUncheckedCreateWithoutUserInput> | Prisma.CartItemCreateWithoutUserInput[] | Prisma.CartItemUncheckedCreateWithoutUserInput[]
-  connectOrCreate?: Prisma.CartItemCreateOrConnectWithoutUserInput | Prisma.CartItemCreateOrConnectWithoutUserInput[]
-  upsert?: Prisma.CartItemUpsertWithWhereUniqueWithoutUserInput | Prisma.CartItemUpsertWithWhereUniqueWithoutUserInput[]
-  createMany?: Prisma.CartItemCreateManyUserInputEnvelope
-  set?: Prisma.CartItemWhereUniqueInput | Prisma.CartItemWhereUniqueInput[]
-  disconnect?: Prisma.CartItemWhereUniqueInput | Prisma.CartItemWhereUniqueInput[]
-  delete?: Prisma.CartItemWhereUniqueInput | Prisma.CartItemWhereUniqueInput[]
-  connect?: Prisma.CartItemWhereUniqueInput | Prisma.CartItemWhereUniqueInput[]
-  update?: Prisma.CartItemUpdateWithWhereUniqueWithoutUserInput | Prisma.CartItemUpdateWithWhereUniqueWithoutUserInput[]
-  updateMany?: Prisma.CartItemUpdateManyWithWhereWithoutUserInput | Prisma.CartItemUpdateManyWithWhereWithoutUserInput[]
-  deleteMany?: Prisma.CartItemScalarWhereInput | Prisma.CartItemScalarWhereInput[]
-}
-
-export type CartItemUncheckedUpdateManyWithoutUserNestedInput = {
-  create?: Prisma.XOR<Prisma.CartItemCreateWithoutUserInput, Prisma.CartItemUncheckedCreateWithoutUserInput> | Prisma.CartItemCreateWithoutUserInput[] | Prisma.CartItemUncheckedCreateWithoutUserInput[]
-  connectOrCreate?: Prisma.CartItemCreateOrConnectWithoutUserInput | Prisma.CartItemCreateOrConnectWithoutUserInput[]
-  upsert?: Prisma.CartItemUpsertWithWhereUniqueWithoutUserInput | Prisma.CartItemUpsertWithWhereUniqueWithoutUserInput[]
-  createMany?: Prisma.CartItemCreateManyUserInputEnvelope
-  set?: Prisma.CartItemWhereUniqueInput | Prisma.CartItemWhereUniqueInput[]
-  disconnect?: Prisma.CartItemWhereUniqueInput | Prisma.CartItemWhereUniqueInput[]
-  delete?: Prisma.CartItemWhereUniqueInput | Prisma.CartItemWhereUniqueInput[]
-  connect?: Prisma.CartItemWhereUniqueInput | Prisma.CartItemWhereUniqueInput[]
-  update?: Prisma.CartItemUpdateWithWhereUniqueWithoutUserInput | Prisma.CartItemUpdateWithWhereUniqueWithoutUserInput[]
-  updateMany?: Prisma.CartItemUpdateManyWithWhereWithoutUserInput | Prisma.CartItemUpdateManyWithWhereWithoutUserInput[]
-  deleteMany?: Prisma.CartItemScalarWhereInput | Prisma.CartItemScalarWhereInput[]
-}
-
 export type CartItemCreateNestedManyWithoutBookInput = {
   create?: Prisma.XOR<Prisma.CartItemCreateWithoutBookInput, Prisma.CartItemUncheckedCreateWithoutBookInput> | Prisma.CartItemCreateWithoutBookInput[] | Prisma.CartItemUncheckedCreateWithoutBookInput[]
   connectOrCreate?: Prisma.CartItemCreateOrConnectWithoutBookInput | Prisma.CartItemCreateOrConnectWithoutBookInput[]
@@ -433,6 +389,96 @@ export type CartItemUncheckedUpdateManyWithoutBookNestedInput = {
   deleteMany?: Prisma.CartItemScalarWhereInput | Prisma.CartItemScalarWhereInput[]
 }
 
+export type CartItemCreateNestedManyWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.CartItemCreateWithoutUserInput, Prisma.CartItemUncheckedCreateWithoutUserInput> | Prisma.CartItemCreateWithoutUserInput[] | Prisma.CartItemUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.CartItemCreateOrConnectWithoutUserInput | Prisma.CartItemCreateOrConnectWithoutUserInput[]
+  createMany?: Prisma.CartItemCreateManyUserInputEnvelope
+  connect?: Prisma.CartItemWhereUniqueInput | Prisma.CartItemWhereUniqueInput[]
+}
+
+export type CartItemUncheckedCreateNestedManyWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.CartItemCreateWithoutUserInput, Prisma.CartItemUncheckedCreateWithoutUserInput> | Prisma.CartItemCreateWithoutUserInput[] | Prisma.CartItemUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.CartItemCreateOrConnectWithoutUserInput | Prisma.CartItemCreateOrConnectWithoutUserInput[]
+  createMany?: Prisma.CartItemCreateManyUserInputEnvelope
+  connect?: Prisma.CartItemWhereUniqueInput | Prisma.CartItemWhereUniqueInput[]
+}
+
+export type CartItemUpdateManyWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.CartItemCreateWithoutUserInput, Prisma.CartItemUncheckedCreateWithoutUserInput> | Prisma.CartItemCreateWithoutUserInput[] | Prisma.CartItemUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.CartItemCreateOrConnectWithoutUserInput | Prisma.CartItemCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.CartItemUpsertWithWhereUniqueWithoutUserInput | Prisma.CartItemUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.CartItemCreateManyUserInputEnvelope
+  set?: Prisma.CartItemWhereUniqueInput | Prisma.CartItemWhereUniqueInput[]
+  disconnect?: Prisma.CartItemWhereUniqueInput | Prisma.CartItemWhereUniqueInput[]
+  delete?: Prisma.CartItemWhereUniqueInput | Prisma.CartItemWhereUniqueInput[]
+  connect?: Prisma.CartItemWhereUniqueInput | Prisma.CartItemWhereUniqueInput[]
+  update?: Prisma.CartItemUpdateWithWhereUniqueWithoutUserInput | Prisma.CartItemUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.CartItemUpdateManyWithWhereWithoutUserInput | Prisma.CartItemUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.CartItemScalarWhereInput | Prisma.CartItemScalarWhereInput[]
+}
+
+export type CartItemUncheckedUpdateManyWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.CartItemCreateWithoutUserInput, Prisma.CartItemUncheckedCreateWithoutUserInput> | Prisma.CartItemCreateWithoutUserInput[] | Prisma.CartItemUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.CartItemCreateOrConnectWithoutUserInput | Prisma.CartItemCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.CartItemUpsertWithWhereUniqueWithoutUserInput | Prisma.CartItemUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.CartItemCreateManyUserInputEnvelope
+  set?: Prisma.CartItemWhereUniqueInput | Prisma.CartItemWhereUniqueInput[]
+  disconnect?: Prisma.CartItemWhereUniqueInput | Prisma.CartItemWhereUniqueInput[]
+  delete?: Prisma.CartItemWhereUniqueInput | Prisma.CartItemWhereUniqueInput[]
+  connect?: Prisma.CartItemWhereUniqueInput | Prisma.CartItemWhereUniqueInput[]
+  update?: Prisma.CartItemUpdateWithWhereUniqueWithoutUserInput | Prisma.CartItemUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.CartItemUpdateManyWithWhereWithoutUserInput | Prisma.CartItemUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.CartItemScalarWhereInput | Prisma.CartItemScalarWhereInput[]
+}
+
+export type CartItemCreateWithoutBookInput = {
+  id?: string
+  qty?: number
+  user: Prisma.UserCreateNestedOneWithoutCartItemInput
+}
+
+export type CartItemUncheckedCreateWithoutBookInput = {
+  id?: string
+  userId: string
+  qty?: number
+}
+
+export type CartItemCreateOrConnectWithoutBookInput = {
+  where: Prisma.CartItemWhereUniqueInput
+  create: Prisma.XOR<Prisma.CartItemCreateWithoutBookInput, Prisma.CartItemUncheckedCreateWithoutBookInput>
+}
+
+export type CartItemCreateManyBookInputEnvelope = {
+  data: Prisma.CartItemCreateManyBookInput | Prisma.CartItemCreateManyBookInput[]
+  skipDuplicates?: boolean
+}
+
+export type CartItemUpsertWithWhereUniqueWithoutBookInput = {
+  where: Prisma.CartItemWhereUniqueInput
+  update: Prisma.XOR<Prisma.CartItemUpdateWithoutBookInput, Prisma.CartItemUncheckedUpdateWithoutBookInput>
+  create: Prisma.XOR<Prisma.CartItemCreateWithoutBookInput, Prisma.CartItemUncheckedCreateWithoutBookInput>
+}
+
+export type CartItemUpdateWithWhereUniqueWithoutBookInput = {
+  where: Prisma.CartItemWhereUniqueInput
+  data: Prisma.XOR<Prisma.CartItemUpdateWithoutBookInput, Prisma.CartItemUncheckedUpdateWithoutBookInput>
+}
+
+export type CartItemUpdateManyWithWhereWithoutBookInput = {
+  where: Prisma.CartItemScalarWhereInput
+  data: Prisma.XOR<Prisma.CartItemUpdateManyMutationInput, Prisma.CartItemUncheckedUpdateManyWithoutBookInput>
+}
+
+export type CartItemScalarWhereInput = {
+  AND?: Prisma.CartItemScalarWhereInput | Prisma.CartItemScalarWhereInput[]
+  OR?: Prisma.CartItemScalarWhereInput[]
+  NOT?: Prisma.CartItemScalarWhereInput | Prisma.CartItemScalarWhereInput[]
+  id?: Prisma.StringFilter<"CartItem"> | string
+  userId?: Prisma.StringFilter<"CartItem"> | string
+  bookId?: Prisma.StringFilter<"CartItem"> | string
+  qty?: Prisma.IntFilter<"CartItem"> | number
+}
+
 export type CartItemCreateWithoutUserInput = {
   id?: string
   qty?: number
@@ -471,52 +517,28 @@ export type CartItemUpdateManyWithWhereWithoutUserInput = {
   data: Prisma.XOR<Prisma.CartItemUpdateManyMutationInput, Prisma.CartItemUncheckedUpdateManyWithoutUserInput>
 }
 
-export type CartItemScalarWhereInput = {
-  AND?: Prisma.CartItemScalarWhereInput | Prisma.CartItemScalarWhereInput[]
-  OR?: Prisma.CartItemScalarWhereInput[]
-  NOT?: Prisma.CartItemScalarWhereInput | Prisma.CartItemScalarWhereInput[]
-  id?: Prisma.StringFilter<"CartItem"> | string
-  userId?: Prisma.StringFilter<"CartItem"> | string
-  bookId?: Prisma.StringFilter<"CartItem"> | string
-  qty?: Prisma.IntFilter<"CartItem"> | number
-}
-
-export type CartItemCreateWithoutBookInput = {
-  id?: string
-  qty?: number
-  user: Prisma.UserCreateNestedOneWithoutCartItemsInput
-}
-
-export type CartItemUncheckedCreateWithoutBookInput = {
+export type CartItemCreateManyBookInput = {
   id?: string
   userId: string
   qty?: number
 }
 
-export type CartItemCreateOrConnectWithoutBookInput = {
-  where: Prisma.CartItemWhereUniqueInput
-  create: Prisma.XOR<Prisma.CartItemCreateWithoutBookInput, Prisma.CartItemUncheckedCreateWithoutBookInput>
+export type CartItemUpdateWithoutBookInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  qty?: Prisma.IntFieldUpdateOperationsInput | number
+  user?: Prisma.UserUpdateOneRequiredWithoutCartItemNestedInput
 }
 
-export type CartItemCreateManyBookInputEnvelope = {
-  data: Prisma.CartItemCreateManyBookInput | Prisma.CartItemCreateManyBookInput[]
-  skipDuplicates?: boolean
+export type CartItemUncheckedUpdateWithoutBookInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  qty?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
-export type CartItemUpsertWithWhereUniqueWithoutBookInput = {
-  where: Prisma.CartItemWhereUniqueInput
-  update: Prisma.XOR<Prisma.CartItemUpdateWithoutBookInput, Prisma.CartItemUncheckedUpdateWithoutBookInput>
-  create: Prisma.XOR<Prisma.CartItemCreateWithoutBookInput, Prisma.CartItemUncheckedCreateWithoutBookInput>
-}
-
-export type CartItemUpdateWithWhereUniqueWithoutBookInput = {
-  where: Prisma.CartItemWhereUniqueInput
-  data: Prisma.XOR<Prisma.CartItemUpdateWithoutBookInput, Prisma.CartItemUncheckedUpdateWithoutBookInput>
-}
-
-export type CartItemUpdateManyWithWhereWithoutBookInput = {
-  where: Prisma.CartItemScalarWhereInput
-  data: Prisma.XOR<Prisma.CartItemUpdateManyMutationInput, Prisma.CartItemUncheckedUpdateManyWithoutBookInput>
+export type CartItemUncheckedUpdateManyWithoutBookInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  qty?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type CartItemCreateManyUserInput = {
@@ -540,30 +562,6 @@ export type CartItemUncheckedUpdateWithoutUserInput = {
 export type CartItemUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   bookId?: Prisma.StringFieldUpdateOperationsInput | string
-  qty?: Prisma.IntFieldUpdateOperationsInput | number
-}
-
-export type CartItemCreateManyBookInput = {
-  id?: string
-  userId: string
-  qty?: number
-}
-
-export type CartItemUpdateWithoutBookInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  qty?: Prisma.IntFieldUpdateOperationsInput | number
-  user?: Prisma.UserUpdateOneRequiredWithoutCartItemsNestedInput
-}
-
-export type CartItemUncheckedUpdateWithoutBookInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
-  qty?: Prisma.IntFieldUpdateOperationsInput | number
-}
-
-export type CartItemUncheckedUpdateManyWithoutBookInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
   qty?: Prisma.IntFieldUpdateOperationsInput | number
 }
 

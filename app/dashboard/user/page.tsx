@@ -14,6 +14,13 @@ import {
 } from "@/components/ui/field";
 import { Controller, useForm } from "react-hook-form";
 import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { createUserSchema, CreateUserSchema } from "@/lib/zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
@@ -30,12 +37,16 @@ import { useRouter } from "next/navigation";
 import { useSession } from "@/lib/client-session";
 import { useEffect, useState } from "react";
 
+const fetcher = (url: string) =>
+  fetch(url, { credentials: "include" }).then((res) => res.json());
+
 const Page = () => {
   const { user, isLoading } = useSession();
   const router = useRouter();
   const isUserValid = user?.role === "admin" && !isLoading;
   const { data: users, isLoading: isLoadingUsers } = useSWR(
     isUserValid ? `/api/user` : null,
+    fetcher,
   );
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
   const [isConfirmPasswordVisible, setIsConfirmPasswordVisible] =
@@ -57,7 +68,7 @@ const Page = () => {
       email: values.email,
       password: values.password,
       name: values.name,
-      role: "admin",
+      role: values.role,
       data: {
         image: `https://ui-avatars.com/api/?name=${values.name.replace(
           " ",
@@ -249,6 +260,30 @@ const Page = () => {
                         </span>
                       </Button>
                     </div>
+                    {fieldState.invalid && (
+                      <FieldError errors={[fieldState.error]} />
+                    )}
+                  </Field>
+                )}
+              />
+              <Controller
+                control={form.control}
+                name="role"
+                render={({ field, fieldState }) => (
+                  <Field data-invalid={fieldState.invalid}>
+                    <FieldLabel htmlFor={field.name}>Role</FieldLabel>
+                    <Select onValueChange={field.onChange} value={field.value}>
+                      <SelectTrigger
+                        id={field.name}
+                        aria-invalid={fieldState.invalid}
+                      >
+                        <SelectValue placeholder="Pilih role..." />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="admin">Admin</SelectItem>
+                        <SelectItem value="user">User</SelectItem>
+                      </SelectContent>
+                    </Select>
                     {fieldState.invalid && (
                       <FieldError errors={[fieldState.error]} />
                     )}

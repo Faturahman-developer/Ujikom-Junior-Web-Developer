@@ -27,7 +27,8 @@ import {
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
-const fetcher = (url: string) => fetch(url).then((res) => res.json());
+const fetcher = (url: string) =>
+  fetch(url, { credentials: "include" }).then((res) => res.json());
 
 /**
  * Status badge config — warna & ikon per status pesanan.
@@ -81,6 +82,8 @@ export default function OrdersPage() {
 
   if (isLoadingSession || !user) return null;
 
+  const orderList = Array.isArray(orders) ? orders : [];
+
   const toggleExpand = (id: string) => {
     setExpandedId(expandedId === id ? null : id);
   };
@@ -98,7 +101,7 @@ export default function OrdersPage() {
             <Skeleton key={i} className="h-32 w-full rounded-lg" />
           ))}
         </div>
-      ) : !orders || orders.length === 0 ? (
+      ) : orderList.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-16 text-center">
           <Package className="h-16 w-16 text-muted-foreground/30 mb-4" />
           <h3 className="text-lg font-semibold text-muted-foreground">
@@ -113,14 +116,14 @@ export default function OrdersPage() {
         </div>
       ) : (
         <div className="space-y-4">
-          {orders.map(
+          {orderList.map(
             (order: {
               id: string;
               status: string;
               totalPrice: number;
               notes?: string;
               createdAt: string;
-              items: {
+              orderItems: {
                 id: string;
                 qty: number;
                 price: number;
@@ -169,7 +172,7 @@ export default function OrdersPage() {
                         )}
                       </span>
                       <span>
-                        {order.items.length} item
+                        {order.orderItems.length} item
                       </span>
                       <span className="font-semibold text-foreground">
                         Rp{" "}
@@ -186,7 +189,7 @@ export default function OrdersPage() {
                         <h4 className="font-medium text-sm">
                           Detail Item:
                         </h4>
-                        {order.items.map((item) => (
+                        {order.orderItems.map((item) => (
                           <div
                             key={item.id}
                             className="flex justify-between items-center text-sm"

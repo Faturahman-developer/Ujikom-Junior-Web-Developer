@@ -29,6 +29,14 @@ import {
 } from "@/components/ui/field";
 import { authClient } from "@/lib/auth-client";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { Badge } from "@/components/ui/badge";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { useState } from "react";
 
 export const columns: ColumnDef<User>[] = [
@@ -53,6 +61,14 @@ export const columns: ColumnDef<User>[] = [
   {
     accessorKey: "role",
     header: "Role",
+    cell: ({ row }) => {
+      const role = row.original.role;
+      return (
+        <Badge variant={role === "admin" ? "default" : "secondary"}>
+          {role === "admin" ? "Admin" : role === "user" ? "User" : role || "—"}
+        </Badge>
+      );
+    },
   },
   {
     id: "actions",
@@ -80,7 +96,7 @@ export const columns: ColumnDef<User>[] = [
               data: {
                 name: data.name,
                 email: data.email,
-                role: "admin",
+                role: data.role,
               },
             },
             {
@@ -113,7 +129,7 @@ export const columns: ColumnDef<User>[] = [
             data: {
               name: data.name,
               email: data.email,
-              role: "admin",
+              role: data.role,
             },
           });
 
@@ -206,7 +222,7 @@ function EditUserForm({
       id: user.id,
       name: user.name,
       email: user.email,
-      role: "admin",
+      role: user.role || "user",
       newPassword: "",
       confirmNewPassword: "",
     },
@@ -254,6 +270,28 @@ function EditUserForm({
                 autoComplete="off"
                 type="email"
               />
+              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+            </Field>
+          )}
+          />
+        <Controller
+          control={form.control}
+          name="role"
+          render={({ field, fieldState }) => (
+            <Field data-invalid={fieldState.invalid}>
+              <FieldLabel htmlFor={field.name}>Role</FieldLabel>
+              <Select onValueChange={field.onChange} value={field.value}>
+                <SelectTrigger
+                  id={field.name}
+                  aria-invalid={fieldState.invalid}
+                >
+                  <SelectValue placeholder="Pilih role..." />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="admin">Admin</SelectItem>
+                  <SelectItem value="user">User</SelectItem>
+                </SelectContent>
+              </Select>
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>
           )}

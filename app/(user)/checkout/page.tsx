@@ -21,7 +21,8 @@ import { safeJsonFetch } from "@/lib/safe-json";
 import { ShoppingCart, ShieldCheck, Truck, ArrowLeft } from "lucide-react";
 import { useEffect } from "react";
 
-const fetcher = (url: string) => fetch(url).then((res) => res.json());
+const fetcher = (url: string) =>
+  fetch(url, { credentials: "include" }).then((res) => res.json());
 
 /**
  * CheckoutPage — konfirmasi pesanan dengan metode COD (Cash on Delivery).

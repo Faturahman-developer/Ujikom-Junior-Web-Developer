@@ -14,9 +14,7 @@ import type * as Prisma from "../internal/prismaNamespace"
 
 /**
  * Model Book
- * *
- *  * Book — data buku yang dijual.
- *  * Relasi ke Category; mendukung upload gambar ke Supabase Storage.
+ * 
  */
 export type BookModel = runtime.Types.Result.DefaultSelection<Prisma.$BookPayload>
 
@@ -540,12 +538,20 @@ export type BookUncheckedUpdateManyWithoutCategoryNestedInput = {
   deleteMany?: Prisma.BookScalarWhereInput | Prisma.BookScalarWhereInput[]
 }
 
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
+}
+
 export type IntFieldUpdateOperationsInput = {
   set?: number
   increment?: number
   decrement?: number
   multiply?: number
   divide?: number
+}
+
+export type DateTimeFieldUpdateOperationsInput = {
+  set?: Date | string
 }
 
 export type BookCreateNestedOneWithoutCartItemsInput = {

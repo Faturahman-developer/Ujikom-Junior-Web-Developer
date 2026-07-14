@@ -14,9 +14,7 @@ import type * as Prisma from "../internal/prismaNamespace"
 
 /**
  * Model OrderItem
- * *
- *  * OrderItem — item buku dalam satu pesanan.
- *  * Menyimpan harga per item untuk keperluan histori.
+ * 
  */
 export type OrderItemModel = runtime.Types.Result.DefaultSelection<Prisma.$OrderItemPayload>
 
@@ -277,7 +275,7 @@ export type OrderItemCreateInput = {
   id?: string
   qty: number
   price: number
-  order: Prisma.OrderCreateNestedOneWithoutItemsInput
+  order: Prisma.OrderCreateNestedOneWithoutOrderItemsInput
   book: Prisma.BookCreateNestedOneWithoutOrderItemsInput
 }
 
@@ -293,7 +291,7 @@ export type OrderItemUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   qty?: Prisma.IntFieldUpdateOperationsInput | number
   price?: Prisma.IntFieldUpdateOperationsInput | number
-  order?: Prisma.OrderUpdateOneRequiredWithoutItemsNestedInput
+  order?: Prisma.OrderUpdateOneRequiredWithoutOrderItemsNestedInput
   book?: Prisma.BookUpdateOneRequiredWithoutOrderItemsNestedInput
 }
 
@@ -459,7 +457,7 @@ export type OrderItemCreateWithoutBookInput = {
   id?: string
   qty: number
   price: number
-  order: Prisma.OrderCreateNestedOneWithoutItemsInput
+  order: Prisma.OrderCreateNestedOneWithoutOrderItemsInput
 }
 
 export type OrderItemUncheckedCreateWithoutBookInput = {
@@ -557,7 +555,7 @@ export type OrderItemUpdateWithoutBookInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   qty?: Prisma.IntFieldUpdateOperationsInput | number
   price?: Prisma.IntFieldUpdateOperationsInput | number
-  order?: Prisma.OrderUpdateOneRequiredWithoutItemsNestedInput
+  order?: Prisma.OrderUpdateOneRequiredWithoutOrderItemsNestedInput
 }
 
 export type OrderItemUncheckedUpdateWithoutBookInput = {

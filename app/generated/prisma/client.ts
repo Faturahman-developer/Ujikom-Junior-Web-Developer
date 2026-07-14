@@ -31,8 +31,8 @@ export * from "./enums"
  * const prisma = new PrismaClient({
  *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
  * })
- * // Fetch zero or more Users
- * const users = await prisma.user.findMany()
+ * // Fetch zero or more Categories
+ * const categories = await prisma.category.findMany()
  * ```
  * 
  * Read more in our [docs](https://pris.ly/d/client).
@@ -41,6 +41,26 @@ export const PrismaClient = $Class.getPrismaClientClass()
 export type PrismaClient<LogOpts extends Prisma.LogLevel = never, OmitOpts extends Prisma.PrismaClientOptions["omit"] = Prisma.PrismaClientOptions["omit"], ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = $Class.PrismaClient<LogOpts, OmitOpts, ExtArgs>
 export { Prisma }
 
+/**
+ * Model Category
+ * 
+ */
+export type Category = Prisma.CategoryModel
+/**
+ * Model Book
+ * 
+ */
+export type Book = Prisma.BookModel
+/**
+ * Model CartItem
+ * 
+ */
+export type CartItem = Prisma.CartItemModel
+/**
+ * Model ContactMessage
+ * 
+ */
+export type ContactMessage = Prisma.ContactMessageModel
 /**
  * Model User
  * 
@@ -62,44 +82,12 @@ export type Account = Prisma.AccountModel
  */
 export type Verification = Prisma.VerificationModel
 /**
- * Model Category
- * *
- *  * Category — klasifikasi buku (Fiksi, Non-Fiksi, Komik, dll).
- *  * Admin mengelola CRUD kategori.
- */
-export type Category = Prisma.CategoryModel
-/**
- * Model Book
- * *
- *  * Book — data buku yang dijual.
- *  * Relasi ke Category; mendukung upload gambar ke Supabase Storage.
- */
-export type Book = Prisma.BookModel
-/**
- * Model CartItem
- * *
- *  * CartItem — item dalam keranjang belanja user.
- *  * Satu user bisa punya banyak item di keranjang.
- */
-export type CartItem = Prisma.CartItemModel
-/**
  * Model Order
- * *
- *  * Order — pesanan / transaksi user.
- *  * Status: PENDING → PROCESSED → DELIVERED (atau CANCELLED).
+ * 
  */
 export type Order = Prisma.OrderModel
 /**
  * Model OrderItem
- * *
- *  * OrderItem — item buku dalam satu pesanan.
- *  * Menyimpan harga per item untuk keperluan histori.
+ * 
  */
 export type OrderItem = Prisma.OrderItemModel
-/**
- * Model ContactMessage
- * *
- *  * ContactMessage — pesan dari user ke admin.
- *  * Fitur "Contact to Admin" untuk user.
- */
-export type ContactMessage = Prisma.ContactMessageModel

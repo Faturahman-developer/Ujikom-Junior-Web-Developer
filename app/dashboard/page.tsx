@@ -11,7 +11,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { BookOpen, Users, Tags, ShoppingCart, TrendingUp } from "lucide-react";
 import Link from "next/link";
 
-const fetcher = (url: string) => fetch(url).then((res) => res.json());
+const fetcher = (url: string) =>
+  fetch(url, { credentials: "include" }).then((res) => res.json());
 
 /**
  * StatCard — kartu statistik kecil untuk dashboard admin.
@@ -61,19 +62,20 @@ export default function AdminDashboard() {
   const { data: categories } = useSWR("/api/categories", fetcher);
   const { data: orders } = useSWR("/api/orders?all=true", fetcher);
 
+  const orderList = Array.isArray(orders) ? orders : [];
+  const bookList = Array.isArray(books) ? books : [];
+  const userList = Array.isArray(users) ? users : [];
+  const categoryList = Array.isArray(categories) ? categories : [];
+
   const isLoading = !books || !users || !categories || !orders;
 
-  const totalRevenue =
-    orders
-      ?.filter((o: { status: string }) => o.status !== "CANCELLED")
-      ?.reduce(
-        (sum: number, o: { totalPrice: number }) => sum + o.totalPrice,
-        0
-      ) || 0;
+  const totalRevenue = orderList
+    .filter((o: { status: string }) => o.status !== "CANCELLED")
+    .reduce((sum: number, o: { totalPrice: number }) => sum + o.totalPrice, 0);
 
-  const pendingOrders =
-    orders?.filter((o: { status: string }) => o.status === "PENDING")
-      .length || 0;
+  const pendingOrders = orderList.filter(
+    (o: { status: string }) => o.status === "PENDING"
+  ).length;
 
   if (isLoading) {
     return (
@@ -103,21 +105,21 @@ export default function AdminDashboard() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         <StatCard
           title="Total Buku"
-          value={books?.length || 0}
+          value={bookList.length}
           icon={BookOpen}
           href="/dashboard/books"
           color="#3b82f6"
         />
         <StatCard
           title="Kategori"
-          value={categories?.length || 0}
+          value={categoryList.length}
           icon={Tags}
           href="/dashboard/categories"
           color="#8b5cf6"
         />
         <StatCard
           title="User Terdaftar"
-          value={users?.length || 0}
+          value={userList.length}
           icon={Users}
           href="/dashboard/user"
           color="#10b981"

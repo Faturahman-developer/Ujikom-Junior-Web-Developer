@@ -11,6 +11,7 @@ export async function GET() {
         id: true,
         email: true,
         name: true,
+        role: true,
       },
     });
     return NextResponse.json(users);

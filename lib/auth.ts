@@ -31,5 +31,5 @@ export const auth = betterAuth({
       maxAge: 1 * 24 * 60 * 60,
     },
   },
-  plugins: [nextCookies(), admin()],
+  plugins: [admin(), nextCookies()],
 });

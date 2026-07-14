@@ -14,9 +14,7 @@ import type * as Prisma from "../internal/prismaNamespace"
 
 /**
  * Model Category
- * *
- *  * Category — klasifikasi buku (Fiksi, Non-Fiksi, Komik, dll).
- *  * Admin mengelola CRUD kategori.
+ * 
  */
 export type CategoryModel = runtime.Types.Result.DefaultSelection<Prisma.$CategoryPayload>
 
@@ -251,6 +249,10 @@ export type CategoryMinOrderByAggregateInput = {
 export type CategoryScalarRelationFilter = {
   is?: Prisma.CategoryWhereInput
   isNot?: Prisma.CategoryWhereInput
+}
+
+export type StringFieldUpdateOperationsInput = {
+  set?: string
 }
 
 export type CategoryCreateNestedOneWithoutBooksInput = {
